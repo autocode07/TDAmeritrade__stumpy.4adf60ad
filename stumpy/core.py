@@ -150,7 +150,7 @@ def transpose_dataframe(a):  # pragma: no cover
     return a
 
 
-def are_arrays_equal(a, b):  # pragma: no cover
+def are_arrays_equal(a, b):
     """
     Check if two arrays are equal; first by comparing memory addresses,
     and secondly by their values.
@@ -168,13 +168,12 @@ def are_arrays_equal(a, b):  # pragma: no cover
     output : bool
         Returns `True` if the arrays are equal and `False` otherwise.
     """
-    if id(a) == id(b):
+    # First check if they are the same object in memory
+    if a is b:
         return True
-
-    if a.shape != b.shape:
-        return False
-
-    return ((a == b) | (np.isnan(a) & np.isnan(b))).all()
+    
+    # Then check if their values are equal
+    return np.array_equal(a, b)
 
 
 def are_distances_too_small(a, threshold=10e-6):  # pragma: no cover
