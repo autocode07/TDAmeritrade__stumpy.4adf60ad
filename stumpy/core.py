@@ -1166,6 +1166,14 @@ def array_to_temp_file(a):
 
 @njit(parallel=True, fastmath=True)
 def _count_diagonal_ndist(diags, m, n_A, n_B):
+
+    return diag_ndist_counts
+    for diag_idx in prange(diags.shape[0]):
+        k = diags[diag_idx]
+        if k >= 0:
+            diag_ndist_counts[diag_idx] = min(n_B - m + 1 - k, n_A - m + 1)
+        else:
+            diag_ndist_counts[diag_idx] = min(n_B - m + 1, n_A - m + 1 + k)
     """
     Count the number of distances that would be computed for each diagonal index
     referenced in `diags`
@@ -1190,14 +1198,6 @@ def _count_diagonal_ndist(diags, m, n_A, n_B):
         Counts of distances computed along each diagonal of interest
     """
     diag_ndist_counts = np.zeros(diags.shape[0], dtype=np.int64)
-    for diag_idx in prange(diags.shape[0]):
-        k = diags[diag_idx]
-        if k >= 0:
-            diag_ndist_counts[diag_idx] = min(n_B - m + 1 - k, n_A - m + 1)
-        else:
-            diag_ndist_counts[diag_idx] = min(n_B - m + 1, n_A - m + 1 + k)
-
-    return diag_ndist_counts
 
 
 @njit()
