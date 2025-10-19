@@ -92,7 +92,7 @@ def z_norm(a, axis=0):
     return (a - np.mean(a, axis, keepdims=True)) / std
 
 
-def check_nan(a):  # pragma: no cover
+def check_nan(a):
     """
     Check if the array contains NaNs.
 
@@ -102,10 +102,7 @@ def check_nan(a):  # pragma: no cover
         If the array contains a NaN
     """
     if np.any(np.isnan(a)):
-        msg = "Input array contains one or more NaNs"
-        raise ValueError(msg)
-
-    return
+        raise ValueError("Array contains NaN values")
 
 
 def check_dtype(a, dtype=np.floating):  # pragma: no cover
