@@ -125,7 +125,7 @@ def check_dtype(a, dtype=np.floating):  # pragma: no cover
     return True
 
 
-def transpose_dataframe(a):  # pragma: no cover
+def transpose_dataframe(a):
     """
     Check if the input is a column-wise Pandas `DataFrame`. If `True`, return a
     transpose dataframe since stumpy assumes that each row represents data from a
@@ -144,10 +144,17 @@ def transpose_dataframe(a):  # pragma: no cover
     output : a
         If a is a Pandas `DataFrame` then return `a.T`. Otherwise, return `a`
     """
-    if type(a).__name__ == "DataFrame":
+    # Check if this is a pandas DataFrame by looking for DataFrame-specific attributes
+    # DataFrames have 'columns' attribute while Series do not
+    # Also check for other common pandas attributes to be more certain
+    if (hasattr(a, 'columns') and 
+        hasattr(a, 'index') and 
+        hasattr(a, 'T') and
+        hasattr(a, 'shape') and
+        len(a.shape) == 2):
         return a.T
-
-    return a
+    else:
+        return a
 
 
 def are_arrays_equal(a, b):  # pragma: no cover
