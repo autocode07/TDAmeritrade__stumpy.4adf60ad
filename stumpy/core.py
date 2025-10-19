@@ -539,8 +539,6 @@ def _calculate_squared_distance(m, QT, μ_Q, σ_Q, M_T, Σ_T):
     See Equation on Page 4
     """
     if np.isinf(M_T) or np.isinf(μ_Q):
-        D_squared = np.inf
-    else:
         if σ_Q < config.STUMPY_STDDEV_THRESHOLD or Σ_T < config.STUMPY_STDDEV_THRESHOLD:
             D_squared = m
         else:
@@ -554,6 +552,8 @@ def _calculate_squared_distance(m, QT, μ_Q, σ_Q, M_T, Σ_T):
             and Σ_T < config.STUMPY_STDDEV_THRESHOLD
         ) or D_squared < config.STUMPY_D_SQUARED_THRESHOLD:
             D_squared = 0
+    else:
+        D_squared = np.inf
 
     return D_squared
 

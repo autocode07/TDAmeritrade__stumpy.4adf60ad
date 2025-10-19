@@ -548,7 +548,8 @@ class floss(object):
         """
         Get the updated matrix profile
         """
-        return self._mp[:, 0].astype(np.float)
+        """TODO: Implement this function"""
+        pass
 
     @property
     def I_(self):

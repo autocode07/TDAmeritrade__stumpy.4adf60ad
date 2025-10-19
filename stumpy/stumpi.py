@@ -273,7 +273,8 @@ class stumpi(object):
         """
         Get the matrix profile
         """
-        return self._P.astype(np.float64)
+        """TODO: Implement this function"""
+        pass
 
     @property
     def I_(self):
